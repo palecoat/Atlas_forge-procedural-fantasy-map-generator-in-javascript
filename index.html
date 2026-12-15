@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="icon" href="data:," />
+    <title>Atlas Forge · Fantasy Map Generator</title>
+    <link rel="stylesheet" href="style.css" />
+    <script defer src="engine.js"></script>
+    <script defer src="render.js"></script>
+    <script defer src="synthesis.js"></script>
+    <script defer src="geometry.js"></script>
+    <script defer src="illustrations.js"></script>
+    <script defer src="tiles.js"></script>
+    <script defer src="app.js"></script>
+    <script defer src="editor.js"></script>
+    <script defer src="png.js"></script>
+    <script defer src="project.js"></script>
+  </head>
+  <body>
+    <header>
+      <div class="brand">
+        <svg viewBox="0 0 42 38" aria-hidden="true">
+          <path
+            fill="#bba5ff"
+            stroke="none"
+            d="M1 32 17 4l6 10 5-7 14 25H27L17 14 9 28h9l3 4Zm24-14 6 10h4l-7-13Z"
+          />
+          <path d="M32 1v7m-3.5-3.5h7" /></svg
+        >Atlas Forge
+      </div>
+      <button id="panel" title="Toggle world settings" data-i="panel"></button>
+      <button
+        class="primary"
+        id="generate"
+        aria-label="Generate"
+        title="Generate a new world"
+        data-i="spark"
+      >
+        <span>Generate</span>
+      </button>
+      <div class="stylebox">
+        <i data-i="palette"></i
+        ><select id="style" aria-label="Map style"></select>
+      </div>
+      <button id="custom" data-i="tune" title="Customize style"></button>
+      <b></b><button id="undo" data-i="undo" title="Undo"></button
+      ><button id="redo" data-i="redo" title="Redo"></button>
+      <div class="grow"></div>
+      <button id="layer" aria-label="Layers" data-i="layers"><span>Layers</span></button>
+      <button id="open" title="Open project" data-i="folder"></button>
+      <button id="export" aria-label="Export" class="outlined" data-i="download">
+        <span>Export</span><i data-i="down"></i>
+      </button>
+      <input hidden id="upload" type="file" accept=".json" />
+    </header>
+    <main>
+      <aside id="left">
+        <div class="heading">
+          World settings<button id="collapse" data-i="panel" title="Collapse settings"></button>
+        </div>
+        <div class="scroll">
+          <div id="seedbox">
+            <label for="seed">World seed</label>
+            <div class="row">
+              <input id="seed" required maxlength="80" /><button
+                id="copy"
+                data-i="copy"
+                title="Copy seed"
+              ></button
+              ><button id="dice" data-i="dice" title="Randomize seed"></button>
+            </div>
+          </div>
+          <div id="settings"></div>
+          <button id="presets" data-i="folder">Generation presets</button>
+        </div>
+        <div class="bottom"><button id="apply" data-i="refresh">Regenerate</button></div>
+      </aside>
+      <section id="view">
+        <canvas id="map" aria-label="Interactive fantasy map"></canvas>
+        <nav id="tools"></nav>
+        <div id="options" hidden></div>
+        <div id="zoom">
+          <button data-i="plus" id="plus" title="Zoom in"></button
+          ><button data-i="minus" id="minus" title="Zoom out"></button
+          ><button data-i="fit" id="fit" title="Fit map"></button>
+        </div>
+        <div id="message" role="status" hidden></div>
+      </section>
+      <aside hidden id="right"></aside>
+    </main>
+    <footer>
+      <span data-i="size" id="dims"></span><b></b><span data-i="search" id="percent"></span><b></b
+      ><span data-i="seed" id="current"></span>
+      <div class="grow"></div>
+      <span id="coords"></span><span id="status"></span>
+    </footer>
+    <dialog id="dialog"></dialog>
+  </body>
+</html>
